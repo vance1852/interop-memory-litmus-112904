@@ -84,5 +84,21 @@
         "acquire"
       ]
     }
+  ],
+  "strictWitnesses": [
+    {
+      "read": "flag",
+      "value": 1,
+      "possibleSources": [
+        "w2"
+      ]
+    },
+    {
+      "read": "data",
+      "value": 9,
+      "possibleSources": [
+        "w1"
+      ]
+    }
   ]
 }
