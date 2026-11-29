@@ -1,0 +1,5 @@
+cell frame initial 0
+atomic ready initial 0
+thread producer { write frame=9; write ready=1 release }
+thread consumer { flag = read ready acquire; if flag==1 { data = read frame } }
+require flag==1 implies data==9

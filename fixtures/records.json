@@ -1,0 +1,88 @@
+{
+  "targets": {
+    "strict": {
+      "reorder": [],
+      "fences": [
+        "full"
+      ],
+      "cost": 3
+    },
+    "relaxed": {
+      "reorder": [
+        "store-store",
+        "load-load"
+      ],
+      "fences": [
+        "release",
+        "acquire",
+        "full"
+      ],
+      "cost": 2
+    }
+  },
+  "results": [
+    {
+      "run": "r1",
+      "target": "relaxed",
+      "flag": 1,
+      "data": 0,
+      "readsFrom": {
+        "flag": "w2"
+      }
+    },
+    {
+      "run": "r2",
+      "target": "relaxed",
+      "flag": 1,
+      "data": 9,
+      "readsFrom": {}
+    },
+    {
+      "run": "r3",
+      "target": "strict",
+      "flag": 1,
+      "data": 9,
+      "readsFrom": {
+        "flag": "w2",
+        "data": "w1"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "w1",
+      "write": "frame",
+      "value": 9
+    },
+    {
+      "id": "w2",
+      "write": "ready",
+      "value": 1
+    }
+  ],
+  "budgets": {
+    "relaxed": 4,
+    "strict": 3
+  },
+  "next": [
+    "record-read-source",
+    "record-fence"
+  ],
+  "runs": [
+    {
+      "id": "r1",
+      "target": "relaxed",
+      "installed": [
+        "ordinary"
+      ]
+    },
+    {
+      "id": "r2",
+      "target": "relaxed",
+      "installed": [
+        "release",
+        "acquire"
+      ]
+    }
+  ]
+}
